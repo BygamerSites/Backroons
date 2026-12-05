@@ -5,7 +5,7 @@
   const voices = new Map();
   const samples = new Map();
   let currentLevel = 0, requestedLevel = 0, ambienceNodes = [], ambienceTimers = [];
-  let ambienceAudio = null, ambienceGain = null;
+  let ambienceAudio = null, ambienceGain = null, menuNodes = [], menuTimer = null, requestedMenu = false;
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const volume = () => clamp((Number(cfg().vol) || 0) / 10, 0, 1);
   function ensure() {
@@ -30,7 +30,7 @@
     musicBus.gain.setTargetAtTime(cfg().mus ? 1 : 0, ctx.currentTime, .08);
   }
   // Resume on the first user gesture; browsers require a gesture before audio playback.
-  ['pointerdown', 'keydown', 'touchstart'].forEach(type => window.addEventListener(type, () => { ensure(); sync(); }, { once: true, capture: true }));
+  ['pointerdown', 'keydown', 'touchstart'].forEach(type => window.addEventListener(type, () => { ensure(); sync(); if (requestedMenu && cfg().mus) startMenuMusic(); }, { once: true, capture: true }));
   function tone(freq, duration, type, gain, bus, endFreq) {
     if (!ensure()) return;
     const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
@@ -67,6 +67,8 @@
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = freq; o.detune.value = detune; g.gain.value = gain;
     o.connect(g); g.connect(musicBus); o.start(); ambienceNodes.push(o, g); return { o, g };
   }
+  function stopMenuMusic(){if(menuTimer){clearInterval(menuTimer);menuTimer=null}const t=ctx?ctx.currentTime:0;menuNodes.forEach(n=>{try{if(n.gain)n.gain.gain.setTargetAtTime(.0001,t,.08);setTimeout(()=>{try{n.stop&&n.stop();n.disconnect&&n.disconnect()}catch(_){ }},250)}catch(_){}});menuNodes=[]}
+  function startMenuMusic(){if(!ensure()||!cfg().mus)return;stopAmbience();if(menuNodes.length)return;const base=ctx.currentTime;[[110,.028,'sine'],[164.81,.018,'triangle'],[220,.012,'sine']].forEach(([f,v,type])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,base);g.gain.linearRampToValueAtTime(v,base+1.2);o.connect(g);g.connect(musicBus);o.start(base);menuNodes.push(o,g)});const notes=[329.63,392,493.88,392,293.66,349.23,440,349.23];let i=0;const pulse=()=>{if(!requestedMenu||currentLevel||!cfg().mus)return;const f=notes[i++%notes.length];tone(f,.72,'sine',.016,musicBus,f*.995)};pulse();menuTimer=setInterval(pulse,760)}
   function addLoopNoise(gain, filter, freq, rate = 1) {
     const frames = ctx.sampleRate * 3, b = ctx.createBuffer(1, frames, ctx.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < frames; i++) d[i] = Math.random() * 2 - 1;
@@ -125,7 +127,7 @@
       case 'orb': tone(660, .17, 'sine', .075, sfxBus, 990); setTimeout(() => tone(990, .20, 'sine', .055, sfxBus, 1320), 65); break;
       case 'door_open': noise(.72, .06, 'lowpass', 460); tone(100, .7, 'triangle', .022, sfxBus, 62); break;
       case 'fall': tone(260, .45, 'sawtooth', .05, sfxBus, 58); noise(.35, .035, 'lowpass', 650); break;
-      case 'wrong': tone(290, .16, 'square', .045, sfxBus, 150); setTimeout(() => tone(175, .26, 'triangle', .042, sfxBus, 90), 110); break;
+      case 'wrong': { const a=ctx.currentTime;[0,1,2].forEach((i)=>{const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type=i===1?'triangle':'sawtooth';o.frequency.setValueAtTime(720-i*170,a);o.frequency.exponentialRampToValueAtTime(235-i*30,a+.82);f.type='bandpass';f.frequency.setValueAtTime(1000-i*240,a);f.frequency.exponentialRampToValueAtTime(650-i*110,a+.82);f.Q.value=1.4;g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(.026/(i+1),a+.12);g.gain.exponentialRampToValueAtTime(.0001,a+.9);o.connect(f);f.connect(g);g.connect(sfxBus);o.start(a);o.stop(a+.93)});noise(.82,.025,'bandpass',1200,sfxBus,.08);break; }
       case 'slide_enter': noise(.52, .065, 'bandpass', 780); tone(280, .5, 'sine', .024, sfxBus, 90); break;
       case 'level_clear': tone(523, .22, 'sine', .045); setTimeout(() => tone(659, .24, 'sine', .045), 150); setTimeout(() => tone(784, .32, 'sine', .05), 300); break;
       case 'ending': tone(392, 1.8, 'sine', .032, sfxBus, 587); setTimeout(() => tone(523, 1.5, 'sine', .026, sfxBus, 784), 240); break;
@@ -170,24 +172,27 @@
     play(id, arg) {
       if (typeof id !== 'string') return;
       if (id.startsWith('vo:')) { playVoice(id.slice(3)); return; }
-      if (id.startsWith('level_')) { const n = Number(id.slice(6)); if (n >= 1 && n <= 3) { requestedLevel = n; if (cfg().mus) startAmbience(n); else stopAmbience(); } return; }
+      if (id === 'menu_music') { requestedMenu=true;requestedLevel=0;stopAmbience();if(ctx&&cfg().mus)startMenuMusic();return; }
+      if (id.startsWith('level_')) { const n = Number(id.slice(6)); if (n >= 1 && n <= 3) { requestedMenu=false;stopMenuMusic();requestedLevel = n; if (cfg().mus) startAmbience(n); else stopAmbience(); } return; }
       if (!cfg().sfx && id !== 'opt_vol') return;
       if (id === 'opt_vol') sync();
       if (!ensure()) return;
       sync();
       const sampleMap = { ui_click:'ui_click', ui_hover:'ui_hover', opt_sens:'opt_sens', opt_vol:'opt_vol', orb:'orb', door_open:'door_open', fall:'fall', wrong:'wrong', slide_enter:'slide_enter', level_clear:'level_clear', ending:'ending', anomaly_eye:'anomaly_eye', anomaly_red:'anomaly_red', anomaly_horse:'anomaly_horse', anomaly_duck:'anomaly_duck' };
-      const sample = id === 'step' ? `step_${({ 1:'carpet', 2:'tile', 3:'grass' }[Number(arg)] || 'carpet')}` : sampleMap[id];
+      const sample = id === 'step' ? null : sampleMap[id];
       if (sample && playSample(sample)) return;
       effect(id, arg);
     },
     unlock() { ensure(); sync(); },
-    stop() { if (ctx) stopAmbience(); voices.forEach(a => a.pause()); }
+    stop() { if (ctx) {stopAmbience();stopMenuMusic()} voices.forEach(a => a.pause()); }
   };
   // Live option changes update levels and can mute/resume ambience without restarting gameplay.
   setInterval(() => {
     if (!ctx) return;
     sync();
     if (!cfg().mus && currentLevel) stopAmbience();
+    else if (!cfg().mus && menuNodes.length) stopMenuMusic();
+    else if (cfg().mus && requestedMenu && !menuNodes.length && !currentLevel) startMenuMusic();
     else if (cfg().mus && requestedLevel && !currentLevel) startAmbience(requestedLevel);
   }, 250);
 })();
