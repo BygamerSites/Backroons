@@ -1,0 +1,233 @@
+[
+  {
+    "id": "INTRO_1",
+    "file": "assets/audio/voice/INTRO_1.wav",
+    "start": 0.27,
+    "end": 5.63,
+    "transcript": "Teste de rádio, câmera ligada. Vista o traje e atravesse a parede, agente."
+  },
+  {
+    "id": "INTRO_2",
+    "file": "assets/audio/voice/INTRO_2.wav",
+    "start": 5.57,
+    "end": 13.47,
+    "transcript": "Traje vestido. Os átomos tão alinhando com a parede. Eu vou, acho."
+  },
+  {
+    "id": "L1_IN",
+    "file": "assets/audio/voice/L1_IN.wav",
+    "start": 13.41,
+    "end": 22.17,
+    "transcript": "Base, tô nas backrooms. Esse carpete tá úmido e as lâmpadas não param de piscar."
+  },
+  {
+    "id": "L1_DONE",
+    "file": "assets/audio/voice/L1_DONE.wav",
+    "start": 22.11,
+    "end": 27.61,
+    "transcript": "Tudo gravado. Tem uma fenda no chão da última sala. Pule, agora."
+  },
+  {
+    "id": "CRAWL",
+    "file": "assets/audio/voice/CRAWL.wav",
+    "start": 27.55,
+    "end": 32.49,
+    "transcript": "Passagem baixa à frente. Agache com C ou B no controle."
+  },
+  {
+    "id": "GHOST",
+    "file": "assets/audio/voice/GHOST.wav",
+    "start": 32.43,
+    "end": 36.19,
+    "transcript": "Essa parede tá tremendo. Acho que dá pra atravessar."
+  },
+  {
+    "id": "R_pits",
+    "file": "assets/audio/voice/R_pits.wav",
+    "start": 36.13,
+    "end": 40.27,
+    "transcript": "Um grid de buracos sem fundo. Vou pelas bordas."
+  },
+  {
+    "id": "R_dark",
+    "file": "assets/audio/voice/R_dark.wav",
+    "start": 40.21,
+    "end": 45.31,
+    "transcript": "Escuro total. Lanterna na mão. Espero que ainda funcione."
+  },
+  {
+    "id": "R_wc",
+    "file": "assets/audio/voice/R_wc.wav",
+    "start": 45.25,
+    "end": 48.21,
+    "transcript": "Por que existem tantas privadas aqui?"
+  },
+  {
+    "id": "R_art",
+    "file": "assets/audio/voice/R_art.wav",
+    "start": 48.15,
+    "end": 53.25,
+    "transcript": "Aquela Monalisa tem a cara do Mr. Bean."
+  },
+  {
+    "id": "R_win",
+    "file": "assets/audio/voice/R_win.wav",
+    "start": 53.19,
+    "end": 58.03,
+    "transcript": "E isso era pra ser janelas? Parece várias televisões."
+  },
+  {
+    "id": "R_void",
+    "file": "assets/audio/voice/R_void.wav",
+    "start": 57.97,
+    "end": 65.349,
+    "transcript": "E esses vazios nas paredes dão direto pro céu. Alguém simplesmente cortou esse lugar."
+  },
+  {
+    "id": "L2_IN",
+    "file": "assets/audio/voice/L2_IN.wav",
+    "start": 65.289,
+    "end": 72.23,
+    "transcript": "Caí em outro lugar. Azulejos e piscinas. Pool rooms."
+  },
+  {
+    "id": "R_duck",
+    "file": "assets/audio/voice/R_duck.wav",
+    "start": 72.17,
+    "end": 76.11,
+    "transcript": "Base, um pato de borracha gigante."
+  },
+  {
+    "id": "R_rain",
+    "file": "assets/audio/voice/R_rain.wav",
+    "start": 76.05,
+    "end": 80.15,
+    "transcript": "Escuro e tem água pingando do teto."
+  },
+  {
+    "id": "R_ramp",
+    "file": "assets/audio/voice/R_ramp.wav",
+    "start": 80.09,
+    "end": 84.79,
+    "transcript": "A água está no teto. A subida virou descida."
+  },
+  {
+    "id": "L2_DONE",
+    "file": "assets/audio/voice/L2_DONE.wav",
+    "start": 84.73,
+    "end": 88.49,
+    "transcript": "Gravado. O fundo da piscina virou um portal."
+  },
+  {
+    "id": "L3_IN",
+    "file": "assets/audio/voice/L3_IN.wav",
+    "start": 88.43,
+    "end": 92.27,
+    "transcript": "Grama e flores dentro de um prédio?"
+  },
+  {
+    "id": "R_dkf",
+    "file": "assets/audio/voice/R_dkf.wav",
+    "start": 92.21,
+    "end": 94.71,
+    "transcript": "Flores brilhando no escuro."
+  },
+  {
+    "id": "L3_EYE",
+    "file": "assets/audio/voice/L3_EYE.wav",
+    "start": 94.65,
+    "end": 97.19,
+    "transcript": "Aquilo na janela é um olho?"
+  },
+  {
+    "id": "L3_RED",
+    "file": "assets/audio/voice/L3_RED.wav",
+    "start": 97.13,
+    "end": 102.01,
+    "transcript": "O céu ficou vermelho. Base, você tá vendo isso?"
+  },
+  {
+    "id": "L3_HORSE",
+    "file": "assets/audio/voice/L3_HORSE.wav",
+    "start": 101.95,
+    "end": 108.25,
+    "transcript": "Cavalo sem pescoço, voando. Não, não."
+  },
+  {
+    "id": "L3_DUCK",
+    "file": "assets/audio/voice/L3_DUCK.wav",
+    "start": 108.19,
+    "end": 112.57,
+    "transcript": "Um pato de borracha no céu. Isso não faz sentido."
+  },
+  {
+    "id": "L3_DONE",
+    "file": "assets/audio/voice/L3_DONE.wav",
+    "start": 112.51,
+    "end": 118.93,
+    "transcript": "Última sala gravada. Há uma porta no meio do nada. Atravesse com cuidado."
+  },
+  {
+    "id": "L4_IN",
+    "file": "assets/audio/voice/L4_IN.wav",
+    "start": 118.87,
+    "end": 123.85,
+    "transcript": "Atravessei a porta. Um prédio inteiro só com uma porta?"
+  },
+  {
+    "id": "F2",
+    "file": "assets/audio/voice/F2.wav",
+    "start": 123.79,
+    "end": 129.09,
+    "transcript": "É só uma sala normal. Espera, vou abrir a porta de novo."
+  },
+  {
+    "id": "F3",
+    "file": "assets/audio/voice/F3.wav",
+    "start": 129.03,
+    "end": 135.15,
+    "transcript": "O prédio sumiu. É só uma salinha de faxina. Será que voltamos?"
+  },
+  {
+    "id": "END",
+    "file": "assets/audio/voice/END.wav",
+    "start": 135.09,
+    "end": 138.33,
+    "transcript": "Fita encerrada. Ótimo trabalho, agente."
+  },
+  {
+    "id": "CLOSET_HINT",
+    "file": "assets/audio/voice/CLOSET_HINT.wav",
+    "start": 138.27,
+    "end": 145.25,
+    "transcript": "Agente, armários podem te esconder. Pressione E pra entrar. Se ouvir passos, não saia."
+  },
+  {
+    "id": "CLOSET_ENTER",
+    "file": "assets/audio/voice/CLOSET_ENTER.wav",
+    "start": 145.19,
+    "end": 150.15,
+    "transcript": "A porta tá fechando. Tem espaço aqui. Eu vou ficar quieto."
+  },
+  {
+    "id": "MONSTER_ALERT",
+    "file": "assets/audio/voice/MONSTER_ALERT.wav",
+    "start": 150.09,
+    "end": 154.07,
+    "transcript": "Movimento no corredor. Armário, agora."
+  },
+  {
+    "id": "CLOSET_PASS",
+    "file": "assets/audio/voice/CLOSET_PASS.wav",
+    "start": 154.01,
+    "end": 167.13,
+    "transcript": "A luz tá atravessando as frestas. Ele tá bem aqui. Não, ele me viu."
+  },
+  {
+    "id": "CLOSET_EXIT",
+    "file": "assets/audio/voice/CLOSET_EXIT.wav",
+    "start": 167.07,
+    "end": 175.43,
+    "transcript": "Acho que passou. Saindo bem devagar."
+  }
+]
