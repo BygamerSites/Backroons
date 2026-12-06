@@ -128,6 +128,8 @@ tl:(g,w)=>{g.fillStyle='#e8f3ee';g.fillRect(0,0,w,w);g.strokeStyle='#8fb8ae';g.l
 ct:(g,w)=>{g.fillStyle='#d6cca0';g.fillRect(0,0,w,w);g.strokeStyle='#9b9370';g.lineWidth=3;g.strokeRect(0,0,w,w)},
 gr:(g,w)=>{g.fillStyle='#3f8a3c';g.fillRect(0,0,w,w);for(let i=0;i<600;i++){g.fillStyle=['#2f7a2f','#58a64a','#3b9a3b'][i%3];g.fillRect(Math.random()*w,Math.random()*w,2,4)}}},TXC={},M={};
 const tex=(k,rx,ry)=>{const id=k+rx.toFixed(1)+ry.toFixed(1);if(TXC[id])return TXC[id];const c=document.createElement('canvas');c.width=c.height=64;TXG[k](c.getContext('2d'),64);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);return TXC[id]=t};
+const dirtBase=new T.TextureLoader().load('assets/textures/wall_dirt.png');dirtBase.wrapS=dirtBase.wrapT=T.RepeatWrapping;
+function addWallDirt(x,y,z,w,h,rz=0,chance=.38){if(Math.random()>chance)return;const map=dirtBase.clone();map.repeat.set(Math.max(1,w/5),Math.max(1,h/2));map.needsUpdate=true;const mat=new T.MeshBasicMaterial({map,transparent:true,opacity:.62,alphaTest:.035,depthWrite:false,side:T.DoubleSide,toneMapped:false});const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=rz;W.add(m)}
 const shade=c=>(((c>>16&255)*.2|0)<<16)|(((c>>8&255)*.2|0)<<8)|((c&255)*.2|0);
 const mt=(c,tx,rx,ry)=>{const k=c+'|'+tx+rx+ry+dk;return M[k]||(M[k]=new T.MeshLambertMaterial({color:dk?shade(c):c,map:tx?tex(tx,rx,ry):null}))};
 const bm=c=>new T.MeshBasicMaterial({color:c}),panM=bm(0xfffbe0),waterM=new T.MeshBasicMaterial({color:0x6fe0c8,transparent:true,opacity:.55}),blueM=bm(0x7a80ff);
@@ -233,7 +235,7 @@ function flick(dt){if(finaleEvent&&finaleEvent.stage===0){hemi.intensity=0;panM.
 /* ---- salas ---- */
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function shell(z,w,d,H,o={}){const cz=z-d/2,wc=o.wc||0xffffff;if(!o.nf)bx(0,-.25,cz,w,.5,d,o.fc||0xffffff,0,o.ft||'cp');bx(0,H+.1,cz,w,.2,d,0xffffff,0,'ct');
- bx(-w/2-.25,H/2,cz,.5,H,d,wc,1,o.wt||'wp');bx(w/2+.25,H/2,cz,.5,H,d,wc,1,o.wt||'wp');
+ bx(-w/2-.25,H/2,cz,.5,H,d,wc,1,o.wt||'wp');bx(w/2+.25,H/2,cz,.5,H,d,wc,1,o.wt||'wp');addWallDirt(-w/2+.006,H/2,cz,d,H,Math.PI/2);addWallDirt(w/2-.006,H/2,cz,d,H,-Math.PI/2);
  if(!dk&&!o.nl)for(let zz=z-3;zz>z-d+1;zz-=6)for(let xx=-w/4;xx<w/2;xx+=w/2)bx(xx,H-.03,zz,1.8,.06,.7,0,0,null,panM)}
 function pool(z,w,d,x0,x1,z0,z1){const sl=(a,b,c,e)=>bx((a+b)/2,-.25,(c+e)/2,b-a,.5,c-e,0xffffff,0,'tl');sl(-w/2,x0,z,z-d);sl(x1,w/2,z,z-d);sl(x0,x1,z,z0);sl(x0,x1,z1,z-d);
  bx((x0+x1)/2,-.7,(z0+z1)/2,x1-x0,.5,z0-z1,0xaaddcc,0,'tl');bx((x0+x1)/2,-.1,(z0+z1)/2,x1-x0,.02,z0-z1,0,0,null,waterM);return(x,zz)=>x>x0&&x<x1&&zz<z0&&zz>z1?-.45:0}
@@ -281,9 +283,9 @@ const ri=z=>{for(let i=0;i<zs.length;i++)if(z<=zs[i][0]+.01&&z>=zs[i][1]-.01)ret
 function build(n){const sp=LS[n-1];S.background=new T.Color(sp.bg);S.fog=new T.Fog(...sp.fog);hemi.intensity=hb=sp.hemi;zs=[];rec=[];hn=[];ghost=[];pits=[];done=0;portal=null;let z=0;if(n==1)seenThreats.add(0);
  sp.rooms.forEach(([t,w,d])=>{const H=HT[t]||4;dk=DK[t]?1:0;const o=TH[t](z,w,d,H)||{};zs.push([z,z-d,w,H,o.G,t]);rec.push(0);if(t!=='pits'){const wx=w/2-.82,A=z-d*.35,B=z-d*.65;let sp=[[-1,A],[1,B]];if(t=='slides')sp=[[1,A],[1,B]];else if(t=='esc')sp=[[-1,A],[-1,B]];else if(t=='ramp')sp=[[-1,z-3],[1,z-d+3]];else if(t=='art')sp=[[-1,z-1.9],[1,z-1.9]];sp.forEach(([sd,zz])=>addWardrobe(sd*wx,zz,sd))}z-=d});dk=0;
  for(let i=0;i<=5;i++){const zb=i?zs[i-1][1]:0,ty=i&&i<5?sp.cn[i-1]:-1,W2=Math.max(i?zs[i-1][2]:0,i<5?zs[i][2]:0)+1,H2=Math.max(i?zs[i-1][3]:0,i<5?zs[i][3]:0),wt=sp.wt;
-  if(ty==1){bx(0,H2/2,zb,W2,H2,.5,0xffffff,0,wt,mt(0xffffff,wt,W2/4,H2/4));ghost.push({x0:-W2/2,x1:W2/2,z0:zb-.3,z1:zb+.3});hn.push([zb,'GHOST'])}
-  else if(ty<0)bx(0,H2/2,zb,W2,H2,.5,0xffffff,1,wt);
-  else{const lo=ty==2?1.25:2.8,sx=(W2-3.5)/2;bx(-1.75-sx/2,H2/2,zb,sx,H2,.5,0xffffff,1,wt);bx(1.75+sx/2,H2/2,zb,sx,H2,.5,0xffffff,1,wt);bx(0,(lo+H2)/2,zb,3.5,H2-lo,.5,0xffffff,1,wt);if(ty==2)hn.push([zb,'CRAWL'])}}
+  if(ty==1){bx(0,H2/2,zb,W2,H2,.5,0xffffff,0,wt,mt(0xffffff,wt,W2/4,H2/4));addWallDirt(0,H2/2,zb+.256,W2,H2,0,.72);ghost.push({x0:-W2/2,x1:W2/2,z0:zb-.3,z1:zb+.3});hn.push([zb,'GHOST'])}
+  else if(ty<0){bx(0,H2/2,zb,W2,H2,.5,0xffffff,1,wt);addWallDirt(0,H2/2,zb+.256,W2,H2,0,.48)}
+  else{const lo=ty==2?1.25:2.8,sx=(W2-3.5)/2;bx(-1.75-sx/2,H2/2,zb,sx,H2,.5,0xffffff,1,wt);bx(1.75+sx/2,H2/2,zb,sx,H2,.5,0xffffff,1,wt);bx(0,(lo+H2)/2,zb,3.5,H2-lo,.5,0xffffff,1,wt);addWallDirt(-1.75-sx/2,H2/2,zb+.256,sx,H2,0,.3);addWallDirt(1.75+sx/2,H2/2,zb+.256,sx,H2,0,.3);if(ty==2)hn.push([zb,'CRAWL'])}}
  if(n<3){portal=new T.Group();const c=new T.Mesh(new T.CircleGeometry(1.5,24),bm(0)),r=new T.Mesh(new T.RingGeometry(1.5,2,24),bm(0x00e5ff));c.rotation.x=r.rotation.x=-Math.PI/2;c.position.y=.03;r.position.y=.02;portal.add(c,r);portal.position.set(0,0,zs[4][1]+4);portal.visible=false;W.add(portal)}
  let cur=null,wait=3;const AN=['eye','red','horse','duck'],VL={eye:'L3_EYE',red:'L3_RED',horse:'L3_HORSE',duck:'L3_DUCK'};
  LV={sp:i=>[i?.8:-.8,0,-2],G:(x,z)=>{const i=ri(z);if(i<0)return -1e9;const g=zs[i][4];return g?g(x,z):0},ok:(x,z)=>!pits.some(r=>x>r.x0-1.2&&x<r.x1+1.2&&z>r.z0-1.2&&z<r.z1+1.2),
