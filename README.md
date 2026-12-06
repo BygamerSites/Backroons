@@ -12,6 +12,11 @@ python3 -m http.server 8000
 
 Acesse `http://localhost:8000`. O jogo carrega Three.js por CDN, então é necessária conexão com a internet. Mantenha `assets/audio/` ao lado do HTML e não mova nem renomeie os arquivos.
 
+## Mídia
+
+- O menu usa a prévia animada das câmeras/fases já incluída no HTML em tela cheia.
+- `assets/video/green_light_intro.mp4` é reproduzido após a vinheta inicial. Não há botão para pular os vídeos.
+
 ## Áudio
 
 - `assets/audio/voice/`: 33 clipes de diálogo separados por identificador e tratados com efeito de rádio. `voice_index.json` lista os IDs e os trechos.
@@ -21,6 +26,7 @@ Acesse `http://localhost:8000`. O jogo carrega Three.js por CDN, então é neces
 - `suit_dressing.mp3`: vestir o traje no início.
 - `wardrobe_door.mp3`: abrir/fechar armário.
 - `monster_closet_pass.mp3`: passos, passagem da criatura e vibração do armário.
+- `exe-scream.mp3`: áudio enviado pelo jogador, disparado durante a ameaça da luz verde.
 
 As opções controlam volume, vozes, efeitos e música. Um primeiro clique/pressionamento libera o áudio se o navegador bloquear a reprodução automática.
 
@@ -31,4 +37,6 @@ As opções controlam volume, vozes, efeitos e música. Um primeiro clique/press
 - **Controle**: analógico esquerdo para andar, direito para olhar; **B** para agachar, **Y** para lanterna e **X** para armário.
 - **Esc**: pausa.
 
-Há armários em salas apropriadas. Cada sala tem 40% de chance de um encontro ao ser visitada; esconda-se para ver a luz pelas frestas, ouvir a criatura passar e sentir o armário tremer. Durante o encontro, não tente sair até a ameaça passar.
+Há armários em salas apropriadas. Ao se esconder, é possível observar o cômodo pelas frestas. Mantendo a mecânica da versão remota, salas elegíveis com armário têm 45% de chance de agendar um encontro com a criatura depois que o aviso de esconderijo já foi exibido; esconda-se para ouvir a passagem e sentir o armário tremer.
+
+A lanterna projeta um feixe estreito central. Uma ameaça separada de luz verde pode ser acionada por sala (20% de chance, no máximo uma vez por fase) e varre os cômodos do último ao primeiro. Durante a varredura, as luzes do ambiente se apagam, a lanterna é suspensa temporariamente e a tela treme e alterna entre cor e preto e branco; o evento não cria monstro visual.
