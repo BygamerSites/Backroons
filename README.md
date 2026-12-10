@@ -2,7 +2,7 @@
 
 Jogo de exploração em primeira pessoa feito em HTML, Three.js e JavaScript, com legendas/vozes em português brasileiro, áudio ambiente e mecânica de esconderijo.
 
-## Executar
+## Executar offline
 
 Abra `index.html` em um navegador moderno ou sirva a pasta por HTTP, por exemplo:
 
@@ -11,6 +11,21 @@ python3 -m http.server 8000
 ```
 
 Acesse `http://localhost:8000`. O jogo carrega Three.js por CDN, então é necessária conexão com a internet. Mantenha `assets/audio/` ao lado do HTML e não mova nem renomeie os arquivos.
+
+## Modo online público
+
+O modo online precisa do servidor WebSocket, porque uma publicação de arquivos estáticos não inicia salas nem sinalização WebRTC:
+
+```bash
+npm install
+npm start
+```
+
+Depois acesse `http://localhost:8787`. O endpoint `GET /health` informa se o serviço está ativo. Em uma hospedagem HTTPS, use o mesmo servidor atrás de um proxy que encaminhe `/ws` para WebSocket seguro (`wss`). Também é possível apontar o cliente para outro endpoint com `?server=wss://seu-host/ws`.
+
+No menu, escolha **Online público**, informe um nome e entre na sala. A primeira pessoa conectada recebe a marca **HOST**; apenas ela pode iniciar a partida. A sala é pública, tem limite de oito jogadores e fica em memória: reiniciar o processo encerra as salas. O host publica snapshots da partida; clientes enviam somente sua pose e aguardam o host para a transição de início.
+
+O chat de texto fica disponível no lobby. **Ativar microfone** solicita `getUserMedia` e usa WebRTC entre os participantes, com a sinalização encaminhada pelo servidor. Permita o microfone e prefira fones de ouvido para evitar retorno. Se o navegador bloquear a permissão, o jogo continua disponível sem voz.
 
 ## Mídia
 
@@ -36,6 +51,7 @@ As opções controlam volume, vozes, efeitos e música. Um primeiro clique/press
 - **C**: agachar; **F**: lanterna; **E**: entrar/sair de armário.
 - **Controle**: analógico esquerdo para andar, direito para olhar; **B** para agachar, **Y** para lanterna e **X** para armário.
 - **Esc**: pausa.
+- Um clique na área do jogo solicita tela cheia; durante a partida, o clique também solicita captura do mouse quando permitido pelo navegador.
 
 Há armários em salas apropriadas. Ao se esconder, é possível observar o cômodo pelas frestas. Mantendo a mecânica da versão remota, salas elegíveis com armário têm 45% de chance de agendar um encontro com a criatura depois que o aviso de esconderijo já foi exibido; esconda-se para ouvir a passagem e sentir o armário tremer.
 
