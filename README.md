@@ -21,9 +21,9 @@ npm install
 npm start
 ```
 
-Depois acesse `http://localhost:8787`. O endpoint `GET /health` informa se o serviço está ativo. Em uma hospedagem HTTPS, use o mesmo servidor atrás de um proxy que encaminhe `/ws` para WebSocket seguro (`wss`). Também é possível apontar o cliente para outro endpoint com `?server=wss://seu-host/ws`.
+Depois acesse `http://localhost:8787`. Abrir o arquivo diretamente ou usar apenas GitHub Pages não inicia o WebSocket, então o online não funcionará sem publicar também o processo Node. O endpoint `GET /health` informa se o serviço está ativo. Em uma hospedagem HTTPS, use o mesmo servidor atrás de um proxy que encaminhe `/ws` para WebSocket seguro (`wss`). Também é possível apontar o cliente para outro endpoint com `?server=wss://seu-host/ws`.
 
-No menu, escolha **Online público**, informe um nome e entre na sala. A primeira pessoa conectada recebe a marca **HOST**; apenas ela pode iniciar a partida. A sala é pública, tem limite de oito jogadores e fica em memória: reiniciar o processo encerra as salas. O host publica snapshots da partida; clientes enviam somente sua pose e aguardam o host para a transição de início.
+No menu, escolha **Online público**, informe um nome e clique em **Criar/entrar na sala pública**. Se não houver ninguém conectado, o servidor cria a sala pública naquele momento e a primeira pessoa recebe a marca **HOST**; ela fica no lobby aguardando os demais e apenas ela pode iniciar a partida. A sala é pública, tem limite de oito jogadores e fica em memória: reiniciar o processo encerra as salas. O host publica snapshots da partida; clientes enviam somente sua pose e aguardam o host para a transição de início.
 
 O chat de texto fica disponível no lobby. **Ativar microfone** solicita `getUserMedia` e usa WebRTC entre os participantes, com a sinalização encaminhada pelo servidor. Permita o microfone e prefira fones de ouvido para evitar retorno. Se o navegador bloquear a permissão, o jogo continua disponível sem voz.
 
