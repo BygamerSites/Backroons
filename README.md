@@ -28,6 +28,7 @@ Se o PeerJS não carregar, verifique a conexão com a internet, o bloqueador de 
 - Um clique na área do jogo solicita tela cheia; durante a partida, o clique também solicita captura do mouse quando permitido pelo navegador.
 - `W/A/S/D`: andar; mouse: olhar; `C`: agachar; `F`: lanterna; `E`: entrar ou sair de armário.
 - Controle: analógico esquerdo para andar, direito para olhar; `B` agacha, `Y` liga a lanterna e `X` usa o armário.
+- No celular, use o analógico virtual esquerdo para andar, arraste o lado direito para olhar e use os botões **Lanterna**, **Agachar** e **Armário**.
 - `Esc`: pausa.
 
 Os arquivos de áudio, vídeos e texturas ficam nas pastas `assets/`. As opções controlam volume, vozes, efeitos e música.
