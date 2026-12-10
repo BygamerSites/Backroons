@@ -21,10 +21,16 @@ function announce(room) { broadcast(room, { type:'lobby', room:room.code, host:r
 function removeClient(client) {
   if (!client.room) return;
   const room = client.room;
-  room.players.delete(client.id); clients.delete(client.ws);
-  if (room.host === client.id) room.host = room.players.keys().next().value || null;
+  const wasHost = room.host === client.id;
+  room.players.delete(client.id); clients.delete(client.ws); client.room = null;
+  if (wasHost) {
+    for (const peer of room.players.values()) {
+      send(peer.ws, { type:'host-left', message:'O host saiu. A sala foi encerrada para todos.' });
+      peer.room = null; clients.delete(peer.ws); peer.ws.close(4001, 'host-left');
+    }
+    room.players.clear(); rooms.delete(room.code); return;
+  }
   if (!room.players.size) rooms.delete(room.code); else announce(room);
-  client.room = null;
 }
 function validPose(p) {
   return p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z) && Number.isFinite(p.yaw) && Number.isFinite(p.pitch) && Number.isFinite(p.lv) && p.x > -10000 && p.x < 10000 && p.z > -10000 && p.z < 10000;
