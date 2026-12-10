@@ -51,7 +51,7 @@ As opções controlam volume, vozes, efeitos e música. Um primeiro clique/press
 - **C**: agachar; **F**: lanterna; **E**: entrar/sair de armário.
 - **Controle**: analógico esquerdo para andar, direito para olhar; **B** para agachar, **Y** para lanterna e **X** para armário.
 - **Esc**: pausa.
-- **Pular vídeos iniciais**: encerra a vinheta e o vídeo de introdução.
+- **Pular tela inicial**: encerra a vinheta e o vídeo de introdução.
 - Um clique na área do jogo solicita tela cheia; durante a partida, o clique também solicita captura do mouse quando permitido pelo navegador.
 
 Há armários em salas apropriadas. Ao se esconder, é possível observar o cômodo pelas frestas. Mantendo a mecânica da versão remota, salas elegíveis com armário têm 45% de chance de agendar um encontro com a criatura depois que o aviso de esconderijo já foi exibido; esconda-se para ouvir a passagem e sentir o armário tremer.
